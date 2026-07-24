@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Page Pulse</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <link rel="icon" href="{{ url_for('static', filename='favicon.png') }}">
+    </head>
+
+    <script>
+        document.querySelector("form").addEventListener("submit", function() {
+            const btn = document.getElementById("analyzeBtn");
+            btn.innerText = "Analyzing...";
+            btn.disabled = true;
+        });
+    </script>
+
+
+    <body>
+        <div class="container">
+            <h1>🚀 Page Pulse</h1>
+            <p class="subtitle">Website SEO & Performance Analyzer</p>
+            <form action="/analyze" method="POST">
+
+                <p>Website URL:</p>
+
+                <input
+                    type="text"
+                    name="url"
+                    placeholder="https://example.com"
+                    required
+                >
+
+                <br><br>
+
+                <button type="submit" id="analyzeBtn">Analyze</button>
+
+            </form>
+            <hr>
+
+            {% if error %}
+            <p class="error">{{ error }}</p>
+            {% endif %}
+
+            {% if title %}
+            <h2 class="report-title">📊 Website Analysis Report</h2>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h3>✅ Status</h3>
+                    <p>{{ status }}</p>
+                </div>
+
+                <div class="card">
+                    <h3>⚡ Response Time</h3>
+                    <p>{{ "%.2f"|format(response_time) }} s</p>
+                </div>
+
+                <div class="card">
+                    <h3>📝 Word Count</h3>
+                    <p>{{ word_count }}</p>
+                </div>
+
+                <div class="card">
+                    <h3>🏷️ H1 Count</h3>
+                    <p>{{ h1_count }}</p>
+                </div>
+
+                <div class="card">
+                    <h3>Missing Alt</h3>
+                    <p>{{ missing_alt }}</p>
+                </div>
+
+                <div class="card">
+                    <h3>⭐ SEO Score</h3>
+                    {% if seo_score >= 80 %}
+                    <p class="good">{{ seo_score }}/100</p>
+
+                    {% elif seo_score >= 50 %}
+                    <p class="average">{{ seo_score }}/100</p>
+
+                    {% else %}
+                    <p class="poor">{{ seo_score }}/100</p>
+
+                    {% endif %}
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="details">
+
+                <div class="detail-box">
+                    <h3>📄 Page Title</h3>
+                    <p>{{ title }}</p>
+                </div>
+
+                <div class="detail-box">
+                    <h3>📋 Meta Description</h3>
+                    <p>{{ description }}</p>
+                </div>
+
+                <div class="detail-box">
+                    <h3>🏷️ H1 Headings</h3>
+
+                    <ul>
+                    {% for heading in h1_list %}
+                        <li>{{ heading }}</li>
+                    {% endfor %}
+                    </ul>
+                </div>
+
+            </div>
+
+            <footer>
+                Built with ❤️ using Flask & BeautifulSoup
+            </footer>
+
+
+            {% endif %}
+
+        </div>
+        
+
+    </body>
+</html>
